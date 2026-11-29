@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Manista Food Bali — Warm Light Culinary Design System */
+  --color-brand-forest: #147221;
+  --color-brand-forest-hover: #0f5c1a;
+  --color-brand-leaf: #459D1D;
+  --color-brand-pastel: #F2A852;
+  --color-brand-brown: #7C471E;
+
+  --color-bg-cream: #FAF7F2;
+  --color-bg-white: #FFFFFF;
+  --color-border-soft: #E6DFD5;
+  --color-text-dark: #231B16;
+  --color-text-muted: #6B5E55;
+
+  --color-warning-bg: #FEF3C7;
+  --color-warning-text: #92400E;
+  --color-wa-green: #16A34A;
+  --color-semantic-error: #DC2626;
+
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+  background-color: #FAF7F2;
+  color: #231B16;
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbars cleanly for horizontal category pills on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+

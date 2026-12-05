@@ -4,11 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "prisma generate && next build",
+    "start": "NODE_ENV=production node server.js",
+    "start:next": "next start",
     "lint": "next lint",
+    "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "cpanel:setup": "prisma generate && prisma db push && tsx prisma/seed.ts"
+  },
+  "engines": {
+    "node": ">=18.18.0"
   },
   "dependencies": {
     "@prisma/client": "^6.6.0",

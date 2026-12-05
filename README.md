@@ -29,10 +29,14 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000) untuk halaman Customer, dan [http://localhost:3000/admin/login](http://localhost:3000/admin/login) untuk Owner Dashboard.
 
-## Konfigurasi Production (Mayar API & WhatsApp Gateway)
+## Konfigurasi Production & Deploy cPanel (Node.js 24 + MySQL)
 
-Edit file `.env` berdasarkan `.env.example`:
+Proyek ini sudah dilengkapi `server.js` (Phusion Passenger), skema Prisma **MySQL** (`prisma/schema.prisma`), serta file SQL siap impor phpMyAdmin (`prisma/mysql-init.sql`).
+
+Ikuti panduan lengkap step-by-step di **[DEPLOY_CPANEL.md](./DEPLOY_CPANEL.md)**.
+
+Ringkasan konfigurasi `.env` berdasarkan `.env.example`:
+- **Database MySQL cPanel**: Isi `DATABASE_URL="mysql://USER:PASS@127.0.0.1:3306/DB_NAME"`.
 - **Mayar Live/Sandbox**: Isi `MAYAR_API_KEY`, `MAYAR_BASE_URL` (`https://api.mayar.id` untuk production), dan daftarkan URL webhook `https://domain-anda.com/api/webhooks/mayar` di dashboard Mayar.
 - **WhatsApp Gateway**: Ubah `WA_PROVIDER` ke `fonnte`, `wablas`, atau `meta` lalu isi token kredensial yang sesuai.
-- **Database PostgreSQL (Supabase/Neon)**: Ubah `provider = "postgresql"` pada `prisma/schema.prisma` dan arahkan `DATABASE_URL` ke connection string PostgreSQL Anda.
 

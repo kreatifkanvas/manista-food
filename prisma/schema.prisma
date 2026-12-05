@@ -1,9 +1,10 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "rhel-openssl-1.1.x", "rhel-openssl-3.0.x", "debian-openssl-3.0.x"]
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -30,9 +31,9 @@ model Menu {
   categoryId   String
   category     Category      @relation(fields: [categoryId], references: [id])
   name         String
-  description  String
+  description  String        @db.Text
   price        Int
-  imageUrl     String
+  imageUrl     String        @db.Text
   isAvailable  Boolean       @default(true)
   isBestSeller Boolean       @default(false)
   createdAt    DateTime      @default(now())
@@ -45,7 +46,7 @@ model Customer {
   name        String
   phone       String    @unique
   email       String?
-  lastAddress String    @default("")
+  lastAddress String    @default("") @db.Text
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   invoices    Invoice[]
@@ -61,12 +62,12 @@ model Invoice {
   customerEmail     String?
   deliveryMethod    String        @default("DELIVERY") // DELIVERY | PICKUP
   deliveryDate      String // YYYY-MM-DD (WITA / Asia/Makassar)
-  deliveryAddress   String        @default("")
+  deliveryAddress   String        @default("") @db.Text
   totalAmount       Int
   paymentStatus     String        @default("PENDING") // PENDING | PAID | EXPIRED | CANCELLED
   fulfillmentStatus String        @default("NEW") // NEW | PROCESSING | DELIVERED | COMPLETED
   mayarPaymentId    String?
-  mayarPaymentUrl   String?
+  mayarPaymentUrl   String?       @db.Text
   paymentMethod     String?
   expiredAt         DateTime?
   waNotifiedAt      DateTime?
@@ -87,7 +88,7 @@ model InvoiceItem {
   unitPrice        Int
   quantity         Int
   subtotal         Int
-  notes            String?
+  notes            String? @db.Text
 }
 
 model WhatsappLog {
@@ -96,10 +97,9 @@ model WhatsappLog {
   invoice        Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
   recipientType  String // CUSTOMER | OWNER
   recipientPhone String
-  message        String
+  message        String   @db.Text
   provider       String
   status         String // SENT | FAILED | SIMULATED
-  responseRaw    String?
+  responseRaw    String?  @db.LongText
   createdAt      DateTime @default(now())
 }
-

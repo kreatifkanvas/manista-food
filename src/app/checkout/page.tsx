@@ -203,17 +203,17 @@ export default function CheckoutPage() {
             </section>
 
             {/* Card 2: Data Customer & Jadwal Pengiriman */}
-            <section className="rounded-2xl border border-[#E6DFD5] bg-white p-4 sm:p-5 shadow-xs">
-              <h2 className="mb-4 text-[16px] font-bold text-[#231B16]">
+            <section className="rounded-2xl border border-[#E6DFD5] bg-white p-5 sm:p-6 shadow-xs">
+              <h2 className="mb-5 text-[16px] font-bold text-[#231B16]">
                 Data Customer
               </h2>
 
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {/* Nama Lengkap */}
                 <div>
                   <label
                     htmlFor="customerName"
-                    className="mb-1.5 block text-[13px] font-semibold text-[#231B16]"
+                    className="mb-2 block text-[13px] font-semibold text-[#231B16]"
                   >
                     Nama Lengkap <span className="text-[#DC2626]">*</span>
                   </label>
@@ -224,7 +224,7 @@ export default function CheckoutPage() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Contoh: Made Ayu"
-                    className="w-full rounded-xl border border-[#E6DFD5] bg-white px-3.5 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
+                    className="w-full rounded-xl border border-[#E6DFD5] bg-white px-4 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
                   />
                 </div>
 
@@ -232,7 +232,7 @@ export default function CheckoutPage() {
                 <div>
                   <label
                     htmlFor="customerPhone"
-                    className="mb-1.5 block text-[13px] font-semibold text-[#231B16]"
+                    className="mb-2 block text-[13px] font-semibold text-[#231B16]"
                   >
                     No. HP / WhatsApp <span className="text-[#DC2626]">*</span>
                   </label>
@@ -244,9 +244,9 @@ export default function CheckoutPage() {
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="w-full rounded-xl border border-[#E6DFD5] bg-white px-3.5 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
+                    className="w-full rounded-xl border border-[#E6DFD5] bg-white px-4 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
                   />
-                  <p className="mt-1.5 text-[12px] font-medium text-[#16A34A]">
+                  <p className="mt-2 text-[12px] font-medium text-[#16A34A]">
                     Bukti pembayaran akan dikirim otomatis ke WA ini
                   </p>
                 </div>
@@ -255,7 +255,7 @@ export default function CheckoutPage() {
                 <div>
                   <label
                     htmlFor="customerEmail"
-                    className="mb-1.5 block text-[13px] font-semibold text-[#231B16]"
+                    className="mb-2 block text-[13px] font-semibold text-[#231B16]"
                   >
                     Email{" "}
                     <span className="font-normal text-[#6B5E55]">
@@ -268,18 +268,18 @@ export default function CheckoutPage() {
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="nama@email.com"
-                    className="w-full rounded-xl border border-[#E6DFD5] bg-white px-3.5 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
+                    className="w-full rounded-xl border border-[#E6DFD5] bg-white px-4 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
                   />
                 </div>
 
                 {/* Metode Pengiriman / Pengambilan (Radio Button) */}
                 <div>
-                  <span className="mb-1.5 block text-[13px] font-semibold text-[#231B16]">
+                  <span className="mb-2 block text-[13px] font-semibold text-[#231B16]">
                     Metode Pengiriman <span className="text-[#DC2626]">*</span>
                   </span>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3.5">
                     <label
-                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 transition ${
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3.5 transition ${
                         deliveryMethod === "DELIVERY"
                           ? "border-2 border-[#147221] bg-[#DCFCE7]/35 text-[#147221]"
                           : "border-[#E6DFD5] bg-white text-[#231B16] hover:border-[#147221]/50"
@@ -299,7 +299,7 @@ export default function CheckoutPage() {
                     </label>
 
                     <label
-                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 transition ${
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3.5 transition ${
                         deliveryMethod === "PICKUP"
                           ? "border-2 border-[#147221] bg-[#DCFCE7]/35 text-[#147221]"
                           : "border-[#E6DFD5] bg-white text-[#231B16] hover:border-[#147221]/50"
@@ -326,7 +326,7 @@ export default function CheckoutPage() {
                 <div>
                   <label
                     htmlFor="deliveryDate"
-                    className="mb-1.5 block text-[13px] font-semibold text-[#231B16]"
+                    className="mb-2 block text-[13px] font-semibold text-[#231B16]"
                   >
                     {deliveryMethod === "PICKUP"
                       ? "Tanggal Pengambilan"
@@ -341,19 +341,26 @@ export default function CheckoutPage() {
                       min={todayWita}
                       value={deliveryDate}
                       onChange={(e) => setDeliveryDate(e.target.value)}
-                      className="w-full rounded-xl border-2 border-[#147221] bg-white px-3.5 py-3 text-sm font-semibold text-[#231B16] outline-none transition focus:ring-2 focus:ring-[#147221]/20"
+                      onClick={(e) => {
+                        try {
+                          e.currentTarget.showPicker?.();
+                        } catch {
+                          // fallback to native behavior
+                        }
+                      }}
+                      className="date-input-clean w-full cursor-pointer rounded-xl border-2 border-[#147221] bg-white py-3.5 pl-4 pr-12 text-sm font-semibold text-[#231B16] outline-none transition focus:ring-2 focus:ring-[#147221]/20"
                     />
-                    <Calendar className="pointer-events-none absolute right-3.5 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-[#147221] sm:block" />
+                    <Calendar className="pointer-events-none absolute right-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#147221]" />
                   </div>
-                  <p className="mt-1 text-xs text-[#6B5E55]">
+                  <p className="mt-2 text-[12.5px] text-[#6B5E55]">
                     Dipilih:{" "}
-                    <strong className="text-[#231B16]">
+                    <strong className="font-semibold text-[#231B16]">
                       {formatIndonesianDate(deliveryDate, true)}
                     </strong>
                   </p>
 
                   {/* H-1 Delivery Alert Banner */}
-                  <div className="mt-2.5 flex items-start gap-2.5 rounded-xl border border-[#F2A852] bg-[#FEF3C7] px-3.5 py-3 text-[#92400E]">
+                  <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-[#F2A852] bg-[#FEF3C7] px-4 py-3.5 text-[#92400E]">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#92400E]" />
                     <div className="text-[12.5px] leading-relaxed">
                       <p className="font-semibold">
@@ -361,7 +368,7 @@ export default function CheckoutPage() {
                         fresh.
                       </p>
                       {isSameDaySelected && (
-                        <p className="mt-1 font-medium text-[#92400E]">
+                        <p className="mt-1.5 font-medium text-[#92400E]">
                           Anda memilih jadwal hari ini (H-0). Ketersediaan
                           pesanan hari ini bergantung pada konfirmasi dapur kami
                           via WhatsApp.
@@ -373,10 +380,10 @@ export default function CheckoutPage() {
 
                 {/* Alamat Pengiriman — hanya muncul ketika memilih "Dikirim" */}
                 {deliveryMethod === "DELIVERY" && (
-                  <div>
+                  <div className="pt-0.5">
                     <label
                       htmlFor="deliveryAddress"
-                      className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#231B16]"
+                      className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-[#231B16]"
                     >
                       <MapPin className="h-3.5 w-3.5 text-[#147221]" />
                       Alamat Pengiriman (Area Bali){" "}
@@ -389,7 +396,7 @@ export default function CheckoutPage() {
                       value={deliveryAddress}
                       onChange={(e) => setDeliveryAddress(e.target.value)}
                       placeholder="Contoh: Jl. Tukad Yeh Aya No. 45, Renon, Denpasar (patokan dekat minimarket / link Google Maps)"
-                      className="w-full rounded-xl border border-[#E6DFD5] bg-white px-3.5 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
+                      className="w-full rounded-xl border border-[#E6DFD5] bg-white px-4 py-3 text-sm leading-relaxed text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
                     />
                   </div>
                 )}

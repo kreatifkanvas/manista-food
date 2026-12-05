@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  menus     Menu[]
+  createdAt DateTime @default(now())
+}
+
+model Menu {
+  id           String        @id @default(cuid())
+  categoryId   String
+  category     Category      @relation(fields: [categoryId], references: [id])
+  name         String
+  description  String
+  price        Int
+  imageUrl     String
+  isAvailable  Boolean       @default(true)
+  isBestSeller Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  invoiceItems InvoiceItem[]
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  name        String
+  phone       String    @unique
+  email       String?
+  lastAddress String    @default("")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  invoices    Invoice[]
+}
+
+model Invoice {
+  id                String        @id @default(cuid())
+  invoiceNumber     String        @unique
+  customerId        String
+  customer          Customer      @relation(fields: [customerId], references: [id])
+  customerName      String
+  customerPhone     String
+  customerEmail     String?
+  deliveryMethod    String        @default("DELIVERY") // DELIVERY | PICKUP
+  deliveryDate      String // YYYY-MM-DD (WITA / Asia/Makassar)
+  deliveryAddress   String        @default("")
+  totalAmount       Int
+  paymentStatus     String        @default("PENDING") // PENDING | PAID | EXPIRED | CANCELLED
+  fulfillmentStatus String        @default("NEW") // NEW | PROCESSING | DELIVERED | COMPLETED
+  mayarPaymentId    String?
+  mayarPaymentUrl   String?
+  paymentMethod     String?
+  expiredAt         DateTime?
+  waNotifiedAt      DateTime?
+  waStatus          String        @default("PENDING") // PENDING | SENT | FAILED
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  items             InvoiceItem[]
+  waLogs            WhatsappLog[]
+}
+
+model InvoiceItem {
+  id               String  @id @default(cuid())
+  invoiceId        String
+  invoice          Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  menuId           String?
+  menu             Menu?   @relation(fields: [menuId], references: [id], onDelete: SetNull)
+  menuNameSnapshot String
+  unitPrice        Int
+  quantity         Int
+  subtotal         Int
+  notes            String?
+}
+
+model WhatsappLog {
+  id             String   @id @default(cuid())
+  invoiceId      String
+  invoice        Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  recipientType  String // CUSTOMER | OWNER
+  recipientPhone String
+  message        String
+  provider       String
+  status         String // SENT | FAILED | SIMULATED
+  responseRaw    String?
+  createdAt      DateTime @default(now())
+}
+

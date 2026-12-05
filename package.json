@@ -3,15 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
+    "dev": "node scripts/prisma-sync.mjs && next dev",
+    "build": "node scripts/prisma-sync.mjs && next build",
     "start": "NODE_ENV=production node server.js",
     "start:next": "next start",
     "lint": "next lint",
-    "db:generate": "prisma generate",
-    "db:push": "prisma db push",
+    "db:generate": "node scripts/prisma-sync.mjs",
+    "db:push": "node scripts/prisma-sync.mjs push",
     "db:seed": "tsx prisma/seed.ts",
-    "cpanel:setup": "prisma generate && prisma db push && tsx prisma/seed.ts"
+    "cpanel:setup": "prisma generate --schema=prisma/schema.prisma && prisma db push --schema=prisma/schema.prisma && tsx prisma/seed.ts"
   },
   "engines": {
     "node": ">=18.18.0"

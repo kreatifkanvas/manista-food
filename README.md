@@ -37,6 +37,6 @@ Ikuti panduan lengkap step-by-step di **[DEPLOY_CPANEL.md](./DEPLOY_CPANEL.md)**
 
 Ringkasan konfigurasi `.env` berdasarkan `.env.example`:
 - **Database MySQL cPanel**: Isi `DATABASE_URL="mysql://USER:PASS@127.0.0.1:3306/DB_NAME"`.
-- **Mayar Live/Sandbox**: Isi `MAYAR_API_KEY`, `MAYAR_BASE_URL` (`https://api.mayar.id` untuk production), dan daftarkan URL webhook `https://domain-anda.com/api/webhooks/mayar` di dashboard Mayar.
+- **Mayar Live/Sandbox**: Isi `MAYAR_API_KEY`, `MAYAR_BASE_URL` (`https://api.mayar.id` untuk production), dan daftarkan URL webhook `https://manistafoodbali.com/api/webhooks/mayar` di dashboard Mayar.
 - **WhatsApp Gateway**: Ubah `WA_PROVIDER` ke `fonnte`, `wablas`, atau `meta` lalu isi token kredensial yang sesuai.
 

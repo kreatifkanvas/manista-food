@@ -46,7 +46,7 @@ Anda dapat memilih salah satu dari dua cara:
 ```env
 NODE_ENV="production"
 DATABASE_URL="mysql://cpaneluser_manistauser:PasswordAnda@127.0.0.1:3306/cpaneluser_manista"
-NEXT_PUBLIC_APP_URL="https://domain-anda.com"
+NEXT_PUBLIC_APP_URL="https://manistafoodbali.com"
 JWT_SECRET="buat-string-acak-panjang-minimal-32-karakter-disini"
 OWNER_WHATSAPP_NUMBER="6285801132410"
 
@@ -107,8 +107,8 @@ NODE_OPTIONS="--max-old-space-size=1536" npm run build
 
 1. Kembali ke **Setup Node.js App** → klik tombol **Restart**.
 2. Buka browser dan uji:
-   - **Halaman Customer:** `https://domain-anda.com`
-   - **Owner Dashboard:** `https://domain-anda.com/admin/login`
+   - **Halaman Customer:** `https://manistafoodbali.com`
+   - **Owner Dashboard:** `https://manistafoodbali.com/admin/login`
      - Email default: `owner@manistafoodbali.com`
      - Password default: `manista2026` *(segera ganti di database atau tambahkan akun baru untuk keamanan production)*
 
@@ -119,7 +119,7 @@ NODE_OPTIONS="--max-old-space-size=1536" npm run build
 1. **Mayar Dashboard (`mayar.id`):**
    - Ambil API Key (Read & Write) di **Settings → API Keys**, lalu masukkan ke `MAYAR_API_KEY` pada `.env`.
    - Daftarkan URL Webhook di **Integration → Webhook**:
-     `https://domain-anda.com/api/webhooks/mayar`
+     `https://manistafoodbali.com/api/webhooks/mayar`
 2. **WhatsApp Gateway (Fonnte / Wablas / Meta Cloud API):**
    - Ubah `WA_PROVIDER` di `.env` (misal `"fonnte"`) dan isi token Anda (`FONNTE_TOKEN="..."`).
 3. Setelah mengubah `.env`, selalu klik **Restart** di menu **Setup Node.js App** cPanel (atau buat/ubah timestamp file `tmp/restart.txt`).

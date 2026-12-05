@@ -149,6 +149,10 @@ export async function sendOrderPaidNotifications(
     )
     .join("\n");
 
+  const appUrl = (
+    process.env.NEXT_PUBLIC_APP_URL || "https://manistafoodbali.com"
+  ).replace(/\/$/, "");
+
   // 1. Format Pesan Notifikasi ke Owner (+62 858-0113-2410) — PRD Section 5B.1
   const ownerMessage = [
     `*PESANAN BARU LUNAS — MANISTA FOOD BALI*`,
@@ -170,7 +174,8 @@ export async function sendOrderPaidNotifications(
     ``,
     `*Total Dibayar: ${formatRupiah(invoice.totalAmount)}*`,
     ``,
-    `Lihat detail di Dashboard Admin.`,
+    `Lihat detail di Dashboard Admin:`,
+    `${appUrl}/admin/invoices`,
   ].join("\n");
 
   // 2. Format Pesan Bukti Pembayaran ke Customer — PRD Section 5B.2

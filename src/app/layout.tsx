@@ -10,12 +10,30 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://manistafoodbali.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
   title: "Manista Food Bali — Fresh Homemade Culinary",
   description:
     "Pesan pastel ayam sayur, risoles mayo spesial, snack box Bali, dan sambal matah homemade fresh langsung dari HP Anda. Pemesanan minimal H-1.",
   icons: {
     icon: "/images/logo-manista-food.png",
+  },
+  openGraph: {
+    title: "Manista Food Bali — Fresh Homemade Culinary",
+    description:
+      "Pesan pastel ayam sayur, risoles mayo spesial, snack box Bali, dan sambal matah homemade fresh. Pemesanan minimal H-1.",
+    url: APP_URL,
+    siteName: "Manista Food Bali",
+    locale: "id_ID",
+    type: "website",
+    images: [
+      {
+        url: "/images/logo-manista-food.png",
+        alt: "Manista Food Bali",
+      },
+    ],
   },
 };
 

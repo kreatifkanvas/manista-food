@@ -29,6 +29,7 @@ interface InvoiceDetail {
   invoiceNumber: string;
   customerName: string;
   customerPhone: string;
+  deliveryMethod?: string;
   deliveryDate: string;
   deliveryAddress: string;
   totalAmount: number;
@@ -122,17 +123,32 @@ export default function PaymentSuccessPage() {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#6B5E55]">Tanggal Pengiriman</dt>
+                  <dt className="text-[#6B5E55]">Metode</dt>
+                  <dd className="font-bold text-[#147221]">
+                    {invoice.deliveryMethod === "PICKUP"
+                      ? "Ambil Sendiri"
+                      : "Dikirim"}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-[#6B5E55]">
+                    {invoice.deliveryMethod === "PICKUP"
+                      ? "Tanggal Pengambilan"
+                      : "Tanggal Pengiriman"}
+                  </dt>
                   <dd className="font-bold text-[#231B16]">
                     {formatIndonesianDate(invoice.deliveryDate, true)}
                   </dd>
                 </div>
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="shrink-0 text-[#6B5E55]">Alamat</dt>
-                  <dd className="text-right font-medium text-[#231B16]">
-                    {invoice.deliveryAddress}
-                  </dd>
-                </div>
+                {invoice.deliveryMethod !== "PICKUP" &&
+                  invoice.deliveryAddress && (
+                    <div className="flex items-start justify-between gap-4">
+                      <dt className="shrink-0 text-[#6B5E55]">Alamat</dt>
+                      <dd className="text-right font-medium text-[#231B16]">
+                        {invoice.deliveryAddress}
+                      </dd>
+                    </div>
+                  )}
               </dl>
 
               {/* Itemized List */}

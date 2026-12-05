@@ -48,6 +48,7 @@ interface InvoiceRow {
   customerName: string;
   customerPhone: string;
   customerEmail: string | null;
+  deliveryMethod?: string;
   deliveryDate: string;
   deliveryAddress: string;
   totalAmount: number;
@@ -396,6 +397,11 @@ export default function AdminInvoicesPage() {
                           {formatIndonesianDate(inv.deliveryDate, false)}
                           {isH1 && " (H-1)"}
                         </span>
+                        <span className="mt-1 block text-[11px] font-semibold text-[#6B5E55]">
+                          {inv.deliveryMethod === "PICKUP"
+                            ? "Ambil Sendiri"
+                            : "Dikirim"}
+                        </span>
                       </td>
                       <td className="px-4 py-4 font-bold text-[#231B16]">
                         {formatRupiah(inv.totalAmount)}
@@ -542,15 +548,25 @@ export default function AdminInvoicesPage() {
 
               <div className="space-y-1 text-xs">
                 <p className="font-bold uppercase tracking-wider text-[#6B5E55]">
-                  Jadwal &amp; Alamat Pengiriman
+                  {selectedInvoice.deliveryMethod === "PICKUP"
+                    ? "Jadwal Pengambilan"
+                    : "Jadwal & Alamat Pengiriman"}
                 </p>
+                <span className="inline-block rounded-full bg-white border border-[#E6DFD5] px-2.5 py-0.5 text-[11px] font-bold text-[#147221]">
+                  {selectedInvoice.deliveryMethod === "PICKUP"
+                    ? "Ambil Sendiri"
+                    : "Dikirim"}
+                </span>
                 <p className="text-sm font-bold text-[#7C471E]">
                   {formatIndonesianDate(selectedInvoice.deliveryDate, true)}
                 </p>
-                <p className="flex items-start gap-1.5 leading-relaxed text-[#231B16]">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#147221]" />
-                  {selectedInvoice.deliveryAddress}
-                </p>
+                {selectedInvoice.deliveryMethod !== "PICKUP" &&
+                  selectedInvoice.deliveryAddress && (
+                    <p className="flex items-start gap-1.5 leading-relaxed text-[#231B16]">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#147221]" />
+                      {selectedInvoice.deliveryAddress}
+                    </p>
+                  )}
               </div>
             </div>
 

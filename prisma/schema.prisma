@@ -59,8 +59,9 @@ model Invoice {
   customerName      String
   customerPhone     String
   customerEmail     String?
+  deliveryMethod    String        @default("DELIVERY") // DELIVERY | PICKUP
   deliveryDate      String // YYYY-MM-DD (WITA / Asia/Makassar)
-  deliveryAddress   String
+  deliveryAddress   String        @default("")
   totalAmount       Int
   paymentStatus     String        @default("PENDING") // PENDING | PAID | EXPIRED | CANCELLED
   fulfillmentStatus String        @default("NEW") // NEW | PROCESSING | DELIVERED | COMPLETED

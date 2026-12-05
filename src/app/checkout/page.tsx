@@ -12,6 +12,8 @@ import {
   Minus,
   Plus,
   ShoppingBag,
+  Store,
+  Truck,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import {
@@ -32,6 +34,7 @@ export default function CheckoutPage() {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
+  const [deliveryMethod, setDeliveryMethod] = useState<"" | "DELIVERY" | "PICKUP">("");
   const [deliveryDate, setDeliveryDate] = useState(tomorrowWita);
   const [deliveryAddress, setDeliveryAddress] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -48,6 +51,11 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (!deliveryMethod) {
+      setErrorMsg("Silakan pilih metode pemesanan: Dikirim atau Ambil Sendiri.");
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await fetch("/api/orders", {
@@ -57,8 +65,10 @@ export default function CheckoutPage() {
           customerName,
           customerPhone,
           customerEmail,
+          deliveryMethod,
           deliveryDate,
-          deliveryAddress,
+          deliveryAddress:
+            deliveryMethod === "DELIVERY" ? deliveryAddress : "",
           items: items.map((i) => ({
             menuId: i.menuId,
             quantity: i.quantity,
@@ -262,13 +272,65 @@ export default function CheckoutPage() {
                   />
                 </div>
 
+                {/* Metode Pengiriman / Pengambilan (Radio Button) */}
+                <div>
+                  <span className="mb-1.5 block text-[13px] font-semibold text-[#231B16]">
+                    Metode Pengiriman <span className="text-[#DC2626]">*</span>
+                  </span>
+                  <div className="grid grid-cols-2 gap-3">
+                    <label
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 transition ${
+                        deliveryMethod === "DELIVERY"
+                          ? "border-2 border-[#147221] bg-[#DCFCE7]/35 text-[#147221]"
+                          : "border-[#E6DFD5] bg-white text-[#231B16] hover:border-[#147221]/50"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="deliveryMethod"
+                        value="DELIVERY"
+                        required
+                        checked={deliveryMethod === "DELIVERY"}
+                        onChange={() => setDeliveryMethod("DELIVERY")}
+                        className="h-4 w-4 accent-[#147221]"
+                      />
+                      <Truck className="h-4 w-4 shrink-0" />
+                      <span className="text-sm font-semibold">Dikirim</span>
+                    </label>
+
+                    <label
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 transition ${
+                        deliveryMethod === "PICKUP"
+                          ? "border-2 border-[#147221] bg-[#DCFCE7]/35 text-[#147221]"
+                          : "border-[#E6DFD5] bg-white text-[#231B16] hover:border-[#147221]/50"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="deliveryMethod"
+                        value="PICKUP"
+                        required
+                        checked={deliveryMethod === "PICKUP"}
+                        onChange={() => setDeliveryMethod("PICKUP")}
+                        className="h-4 w-4 accent-[#147221]"
+                      />
+                      <Store className="h-4 w-4 shrink-0" />
+                      <span className="text-sm font-semibold">
+                        Ambil Sendiri
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
                 {/* Tanggal Pengiriman */}
                 <div>
                   <label
                     htmlFor="deliveryDate"
                     className="mb-1.5 block text-[13px] font-semibold text-[#231B16]"
                   >
-                    Tanggal Pengiriman{" "}
+                    {deliveryMethod === "PICKUP"
+                      ? "Tanggal Pengambilan"
+                      : "Tanggal Pengiriman"}{" "}
                     <span className="text-[#DC2626]">*</span>
                   </label>
                   <div className="relative">
@@ -300,35 +362,37 @@ export default function CheckoutPage() {
                       </p>
                       {isSameDaySelected && (
                         <p className="mt-1 font-medium text-[#92400E]">
-                          Anda memilih pengiriman hari ini (H-0). Ketersediaan
-                          pengiriman hari ini bergantung pada konfirmasi dapur
-                          kami via WhatsApp.
+                          Anda memilih jadwal hari ini (H-0). Ketersediaan
+                          pesanan hari ini bergantung pada konfirmasi dapur kami
+                          via WhatsApp.
                         </p>
                       )}
                     </div>
                   </div>
                 </div>
 
-                {/* Alamat Pengiriman (PRD Section 3) */}
-                <div>
-                  <label
-                    htmlFor="deliveryAddress"
-                    className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#231B16]"
-                  >
-                    <MapPin className="h-3.5 w-3.5 text-[#147221]" />
-                    Alamat Pengiriman (Area Bali){" "}
-                    <span className="text-[#DC2626]">*</span>
-                  </label>
-                  <textarea
-                    id="deliveryAddress"
-                    required
-                    rows={3}
-                    value={deliveryAddress}
-                    onChange={(e) => setDeliveryAddress(e.target.value)}
-                    placeholder="Contoh: Jl. Tukad Yeh Aya No. 45, Renon, Denpasar (patokan dekat minimarket / link Google Maps)"
-                    className="w-full rounded-xl border border-[#E6DFD5] bg-white px-3.5 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
-                  />
-                </div>
+                {/* Alamat Pengiriman — hanya muncul ketika memilih "Dikirim" */}
+                {deliveryMethod === "DELIVERY" && (
+                  <div>
+                    <label
+                      htmlFor="deliveryAddress"
+                      className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#231B16]"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-[#147221]" />
+                      Alamat Pengiriman (Area Bali){" "}
+                      <span className="text-[#DC2626]">*</span>
+                    </label>
+                    <textarea
+                      id="deliveryAddress"
+                      required
+                      rows={3}
+                      value={deliveryAddress}
+                      onChange={(e) => setDeliveryAddress(e.target.value)}
+                      placeholder="Contoh: Jl. Tukad Yeh Aya No. 45, Renon, Denpasar (patokan dekat minimarket / link Google Maps)"
+                      className="w-full rounded-xl border border-[#E6DFD5] bg-white px-3.5 py-3 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
+                    />
+                  </div>
+                )}
               </div>
 
               {errorMsg && (

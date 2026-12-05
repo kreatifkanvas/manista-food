@@ -14,6 +14,7 @@ interface PrintableInvoice {
   customerName: string;
   customerPhone: string;
   customerEmail: string | null;
+  deliveryMethod?: string;
   deliveryDate: string;
   deliveryAddress: string;
   totalAmount: number;
@@ -131,14 +132,24 @@ export default function PrintInvoicePage() {
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#6B5E55]">
-              Jadwal &amp; Alamat Pengiriman
+              {invoice.deliveryMethod === "PICKUP"
+                ? "Jadwal Pengambilan"
+                : "Jadwal & Alamat Pengiriman"}
             </p>
-            <p className="mt-1 font-bold text-[#7C471E]">
+            <p className="mt-1 text-xs font-bold text-[#147221]">
+              Metode:{" "}
+              {invoice.deliveryMethod === "PICKUP"
+                ? "Ambil Sendiri"
+                : "Dikirim"}
+            </p>
+            <p className="mt-0.5 font-bold text-[#7C471E]">
               {formatIndonesianDate(invoice.deliveryDate, true)}
             </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#231B16]">
-              {invoice.deliveryAddress}
-            </p>
+            {invoice.deliveryMethod !== "PICKUP" && invoice.deliveryAddress && (
+              <p className="mt-0.5 text-xs leading-relaxed text-[#231B16]">
+                {invoice.deliveryAddress}
+              </p>
+            )}
           </div>
         </div>
 

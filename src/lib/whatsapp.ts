@@ -140,6 +140,8 @@ export async function sendOrderPaidNotifications(
   }
 
   const formattedDate = formatIndonesianDate(invoice.deliveryDate, true);
+  const isDelivery = invoice.deliveryMethod !== "PICKUP";
+  const methodLabel = isDelivery ? "Dikirim" : "Ambil Sendiri";
   const itemLines = invoice.items
     .map(
       (item) =>
@@ -157,8 +159,11 @@ export async function sendOrderPaidNotifications(
     `*Data Customer:*`,
     `• Nama: ${invoice.customerName}`,
     `• WA: ${formatPhoneDisplay(invoice.customerPhone)}`,
-    `• Tgl Pengiriman: *${formattedDate}*`,
-    `• Alamat: ${invoice.deliveryAddress}`,
+    `• Metode: *${methodLabel}*`,
+    `• ${isDelivery ? "Tgl Pengiriman" : "Tgl Pengambilan"}: *${formattedDate}*`,
+    ...(isDelivery && invoice.deliveryAddress
+      ? [`• Alamat: ${invoice.deliveryAddress}`]
+      : []),
     ``,
     `*Detail Pesanan:*`,
     itemLines,
@@ -175,8 +180,11 @@ export async function sendOrderPaidNotifications(
     `Pembayaran Anda telah kami terima.`,
     ``,
     `No. Invoice: *${invoice.invoiceNumber}*`,
-    `Jadwal Pengiriman: *${formattedDate}*`,
-    `Alamat: ${invoice.deliveryAddress}`,
+    `Metode: *${methodLabel}*`,
+    `${isDelivery ? "Jadwal Pengiriman" : "Jadwal Pengambilan"}: *${formattedDate}*`,
+    ...(isDelivery && invoice.deliveryAddress
+      ? [`Alamat: ${invoice.deliveryAddress}`]
+      : []),
     ``,
     `*Ringkasan Pesanan:*`,
     itemLines,

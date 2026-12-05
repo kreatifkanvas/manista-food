@@ -8,35 +8,53 @@ import {
 } from "@/lib/format";
 import { createMayarInvoice } from "@/lib/mayar";
 
-const createOrderSchema = z.object({
-  customerName: z.string().trim().min(2, "Nama lengkap minimal 2 karakter"),
-  customerPhone: z
-    .string()
-    .trim()
-    .refine(isValidIndonesianPhone, "Format No. HP / WhatsApp Indonesia tidak valid (contoh: 0812xxxxxxxx)"),
-  customerEmail: z
-    .string()
-    .trim()
-    .email("Format email tidak valid")
-    .optional()
-    .or(z.literal("")),
-  deliveryDate: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal pengiriman tidak valid"),
-  deliveryAddress: z
-    .string()
-    .trim()
-    .min(6, "Alamat pengiriman di area Bali wajib diisi dengan lengkap"),
-  items: z
-    .array(
-      z.object({
-        menuId: z.string().min(1),
-        quantity: z.number().int().min(1).max(200),
-        notes: z.string().trim().max(200).optional(),
-      })
-    )
-    .min(1, "Keranjang pesanan tidak boleh kosong"),
-});
+const createOrderSchema = z
+  .object({
+    customerName: z.string().trim().min(2, "Nama lengkap minimal 2 karakter"),
+    customerPhone: z
+      .string()
+      .trim()
+      .refine(
+        isValidIndonesianPhone,
+        "Format No. HP / WhatsApp Indonesia tidak valid (contoh: 0812xxxxxxxx)"
+      ),
+    customerEmail: z
+      .string()
+      .trim()
+      .email("Format email tidak valid")
+      .optional()
+      .or(z.literal("")),
+    deliveryMethod: z.enum(["DELIVERY", "PICKUP"], {
+      errorMap: () => ({
+        message: "Pilih metode pemesanan: Dikirim atau Ambil Sendiri",
+      }),
+    }),
+    deliveryDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal pengiriman tidak valid"),
+    deliveryAddress: z.string().trim().optional().default(""),
+    items: z
+      .array(
+        z.object({
+          menuId: z.string().min(1),
+          quantity: z.number().int().min(1).max(200),
+          notes: z.string().trim().max(200).optional(),
+        })
+      )
+      .min(1, "Keranjang pesanan tidak boleh kosong"),
+  })
+  .superRefine((val, ctx) => {
+    if (
+      val.deliveryMethod === "DELIVERY" &&
+      (!val.deliveryAddress || val.deliveryAddress.trim().length < 6)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["deliveryAddress"],
+        message: "Alamat pengiriman di area Bali wajib diisi dengan lengkap",
+      });
+    }
+  });
 
 async function generateInvoiceNumber(): Promise<string> {
   const todayCompact = getWitaDateString(0).replace(/-/g, "").slice(2);
@@ -121,6 +139,8 @@ export async function POST(req: NextRequest) {
 
     const normalizedPhone = normalizeIndonesianPhone(data.customerPhone);
     const emailClean = data.customerEmail ? data.customerEmail : null;
+    const isDelivery = data.deliveryMethod === "DELIVERY";
+    const finalAddress = isDelivery ? data.deliveryAddress.trim() : "";
 
     // Upsert Customer by normalized WhatsApp number
     const customer = await prisma.customer.upsert({
@@ -128,13 +148,13 @@ export async function POST(req: NextRequest) {
       update: {
         name: data.customerName,
         ...(emailClean ? { email: emailClean } : {}),
-        lastAddress: data.deliveryAddress,
+        ...(isDelivery && finalAddress ? { lastAddress: finalAddress } : {}),
       },
       create: {
         name: data.customerName,
         phone: normalizedPhone,
         email: emailClean,
-        lastAddress: data.deliveryAddress,
+        lastAddress: finalAddress,
       },
     });
 
@@ -144,13 +164,15 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
       req.nextUrl.origin;
 
+    const methodText = isDelivery ? "Kirim" : "Ambil Sendiri";
+
     const mayarResult = await createMayarInvoice({
       invoiceNumber,
       customerName: data.customerName,
       customerPhone: normalizedPhone,
       customerEmail: emailClean,
       totalAmount,
-      description: `Pesanan Manista Food Bali (${invoiceNumber}) — Kirim ${data.deliveryDate}`,
+      description: `Pesanan Manista Food Bali (${invoiceNumber}) — ${methodText} ${data.deliveryDate}`,
       items: preparedItems.map((i) => ({
         name: i.menuNameSnapshot,
         quantity: i.quantity,
@@ -167,8 +189,9 @@ export async function POST(req: NextRequest) {
         customerName: data.customerName,
         customerPhone: normalizedPhone,
         customerEmail: emailClean,
+        deliveryMethod: data.deliveryMethod,
         deliveryDate: data.deliveryDate,
-        deliveryAddress: data.deliveryAddress,
+        deliveryAddress: finalAddress,
         totalAmount,
         paymentStatus: "PENDING",
         fulfillmentStatus: "NEW",

@@ -16,11 +16,11 @@ async function main() {
   // 1. Seed Owner Admin
   const passwordHash = await bcrypt.hash("manista2026", 10);
   await prisma.admin.upsert({
-    where: { email: "owner@manistafoodbali.com" },
+    where: { email: "jastipmoccabali@gmail.com" },
     update: {},
     create: {
       name: "Owner Manista Food Bali",
-      email: "owner@manistafoodbali.com",
+      email: "jastipmoccabali@gmail.com",
       passwordHash,
     },
   });

@@ -320,6 +320,15 @@ export default function CheckoutPage() {
                       </span>
                     </label>
                   </div>
+
+                  {deliveryMethod === "DELIVERY" && (
+                    <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[#F2A852] bg-[#FEF3C7] px-4 py-3 text-[#92400E]">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#92400E]" />
+                      <p className="text-[12.5px] font-semibold leading-relaxed">
+                        Catatan: Biaya ongkos kirim ditanggung pembeli.
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Tanggal Pengiriman */}

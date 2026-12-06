@@ -12,7 +12,7 @@ Platform pemesanan makanan **mobile-first** untuk **Manista Food Bali**, dilengk
 
 ### Alur Owner Dashboard (`/admin`)
 - **Login Aman (`/admin/login`)**: Autentikasi JWT via HTTP-only cookie.
-  - Email default: `owner@manistafoodbali.com`
+  - Email default: `jastipmoccabali@gmail.com`
   - Password default: `manista2026`
 - **Kelola Menu (`/admin/menu`)**: Tambah/edit/hapus menu, upload foto menu, tambah kategori, dan toggle cepat status stok (*Tersedia / Habis*).
 - **Data Customer (`/admin/customers`)**: KPI Total Customer, Customer Baru Bulan Ini, Repeat Order, pencarian nama/WA, dan tombol cepat **Chat WA**.

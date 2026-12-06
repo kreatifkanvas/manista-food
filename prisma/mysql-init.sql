@@ -124,9 +124,9 @@ ALTER TABLE `InvoiceItem` ADD CONSTRAINT `InvoiceItem_menuId_fkey` FOREIGN KEY (
 -- AddForeignKey
 ALTER TABLE `WhatsappLog` ADD CONSTRAINT `WhatsappLog_invoiceId_fkey` FOREIGN KEY (`invoiceId`) REFERENCES `Invoice`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
--- Default Owner Admin (Email: owner@manistafoodbali.com | Pass: manista2026)
+-- Default Owner Admin (Email: jastipmoccabali@gmail.com | Pass: manista2026)
 INSERT IGNORE INTO `Admin` (`id`, `name`, `email`, `passwordHash`, `createdAt`)
-VALUES ('admin_manista_owner', 'Owner Manista Food Bali', 'owner@manistafoodbali.com', '$2b$10$kfW2IaZvV5/.Bj3Pg/.Uh.4Ai7x1OT1RUE7Cj7dqM.4m2OSaGNxty', NOW());
+VALUES ('admin_manista_owner', 'Owner Manista Food Bali', 'jastipmoccabali@gmail.com', '$2b$10$kfW2IaZvV5/.Bj3Pg/.Uh.4Ai7x1OT1RUE7Cj7dqM.4m2OSaGNxty', NOW());
 
 -- Default Categories
 INSERT IGNORE INTO `Category` (`id`, `name`, `slug`, `sortOrder`, `isActive`, `createdAt`) VALUES

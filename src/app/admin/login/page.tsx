@@ -7,7 +7,7 @@ import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("owner@manistafoodbali.com");
+  const [email, setEmail] = useState("jastipmoccabali@gmail.com");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="owner@manistafoodbali.com"
+                placeholder="jastipmoccabali@gmail.com"
                 className="w-full rounded-xl border border-[#E6DFD5] bg-white py-3 pl-10 pr-4 text-sm text-[#231B16] placeholder-[#6B5E55] outline-none transition focus:border-[#147221] focus:ring-2 focus:ring-[#147221]/15"
               />
             </div>
@@ -144,7 +144,7 @@ export default function AdminLoginPage() {
           </p>
           <p className="mt-2 rounded-lg bg-[#FAF7F2] px-3 py-2 text-[11px] text-[#6B5E55]">
             Akun default lokal:{" "}
-            <strong className="text-[#231B16]">owner@manistafoodbali.com</strong>{" "}
+            <strong className="text-[#231B16]">jastipmoccabali@gmail.com</strong>{" "}
             / <strong className="text-[#231B16]">manista2026</strong>
           </p>
           <Link

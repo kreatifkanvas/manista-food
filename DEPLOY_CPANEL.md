@@ -109,7 +109,7 @@ NODE_OPTIONS="--max-old-space-size=1536" npm run build
 2. Buka browser dan uji:
    - **Halaman Customer:** `https://manistafoodbali.com`
    - **Owner Dashboard:** `https://manistafoodbali.com/admin/login`
-     - Email default: `owner@manistafoodbali.com`
+     - Email default: `jastipmoccabali@gmail.com`
      - Password default: `manista2026` *(segera ganti di database atau tambahkan akun baru untuk keamanan production)*
 
 ---
